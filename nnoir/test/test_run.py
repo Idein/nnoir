@@ -5,6 +5,7 @@ from typing import Any, Iterable, Tuple
 import nnoir
 import numpy as np
 import pytest
+from nnoir.functions.linear import Linear
 
 
 def single_function_model(
@@ -313,6 +314,13 @@ def test_Linear() -> None:
         W=np.arange(out_ch * in_ch).reshape(out_ch, in_ch).astype(np.float32),
         b=np.arange(out_ch).astype(np.float32),
     )
+
+
+def test_Linear_uint8_weights() -> None:
+    # The weights dequantize to [1, 2]. Both input values are exactly representable.
+    linear = Linear([b"x"], [b"y"], W=np.array([[4, 6]], dtype=np.uint8), b=None, w_scale=0.5, w_zero=2)
+    x = np.array([[-1.0, 2.0]], dtype=np.float32)
+    np.testing.assert_allclose(linear.run(x), [[3.0]])  # type: ignore[no-untyped-call]
 
 
 def test_LocalResponseNormalization() -> None:
