@@ -34,7 +34,7 @@ def test_max_pool_00() -> None:
     MaxPoolTester({"v0": v0}, outputs).run()
 
 
-@pytest.mark.xfail()
+@pytest.mark.xfail(raises=UnsupportedONNXOperation)
 def test_max_pool_01() -> None:
     """
     opset version >= 10

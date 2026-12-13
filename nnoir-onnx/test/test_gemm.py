@@ -3,6 +3,7 @@ from typing import Any, Dict, List
 import numpy as np
 import onnx
 import pytest
+from nnoir_onnx.operators.utils import UnsupportedONNXOperation
 from numpy.typing import NDArray
 from onnx import TensorProto
 from onnx.helper import make_graph, make_model, make_node, make_opsetid, make_tensor, make_tensor_value_info
@@ -51,7 +52,7 @@ def test_gemm_00() -> None:
     GemmTester(inputs, outputs).run()
 
 
-@pytest.mark.xfail()
+@pytest.mark.xfail(raises=UnsupportedONNXOperation)
 def test_gemm_01() -> None:
     """
     unidirectional broadcasting is not supported

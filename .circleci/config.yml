@@ -134,6 +134,18 @@ jobs:
             poetry run make -C examples/models -j2
             poetry run make -C test -j2
 
+  check-numpy-2:
+    <<: *defaults
+    steps:
+      - checkout
+      - run:
+          name: Install and test all three packages with NumPy 2
+          command: |
+            python -m pip install 'numpy>=2,<3' ./nnoir ./nnoir-onnx ./blackonnx pytest
+            python -m pip check
+            python -m pytest -v -rx nnoir/test nnoir-onnx/test
+            make -C blackonnx/test -j2
+
   build-dockerimage:
     parameters:
       release:
@@ -258,6 +270,9 @@ workflows:
           context:
             - docker-hub-creds
       - check-blackonnx:
+          context:
+            - docker-hub-creds
+      - check-numpy-2:
           context:
             - docker-hub-creds
       - build-dockerimage:

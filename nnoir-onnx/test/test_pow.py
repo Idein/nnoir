@@ -3,6 +3,7 @@ from typing import Any, Dict, List
 import numpy as np
 import onnx
 import pytest
+from nnoir_onnx.operators.utils import UnsupportedONNXOperation
 from numpy.typing import NDArray
 from onnx import TensorProto
 from onnx.helper import make_graph, make_model, make_node, make_tensor_value_info
@@ -39,7 +40,7 @@ def test_pow_00() -> None:
     PowTester({"x": x}, outputs).run()
 
 
-@pytest.mark.xfail()
+@pytest.mark.xfail(raises=UnsupportedONNXOperation)
 def test_pow_01() -> None:
     """
     Test for y is constant(!=2)
@@ -68,7 +69,7 @@ def test_pow_01() -> None:
     PowTester({"x": x}, outputs).run()
 
 
-@pytest.mark.xfail()
+@pytest.mark.xfail(raises=UnsupportedONNXOperation)
 def test_pow_02() -> None:
     """
     Test for y is not constant
