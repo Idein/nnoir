@@ -15,7 +15,7 @@ classifiers=[
 ]
 [tool.poetry.dependencies]
 python = "^3.9"
-numpy = "^1"
+numpy = ">=1,<3"
 onnx = "<1.14.0"
 nnoir-onnx = "^1"
 importlib-metadata = "^4"

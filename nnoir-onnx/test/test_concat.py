@@ -3,6 +3,7 @@ from typing import Any, Dict, List
 import numpy as np
 import onnx
 import pytest
+from nnoir_onnx.operators.utils import UnsupportedONNXOperation
 from numpy.typing import NDArray
 from onnx import TensorProto
 from onnx.helper import make_graph, make_model, make_node, make_opsetid, make_tensor, make_tensor_value_info
@@ -55,7 +56,7 @@ def test_concat_01() -> None:
     ConcatTester({"v0": v0, "v1": v1, "v2": v2}, outputs).run()
 
 
-@pytest.mark.xfail()
+@pytest.mark.xfail(raises=UnsupportedONNXOperation)
 def test_concat_02() -> None:
     """
     Test to get value from initializers directly.

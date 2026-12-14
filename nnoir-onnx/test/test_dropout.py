@@ -43,7 +43,7 @@ def test_dropout_00() -> None:
     DropoutTester({"v0": v0, "v1": v1}, outputs).run()
 
 
-@pytest.mark.xfail()
+@pytest.mark.xfail(raises=RuntimeError, reason="The optional Dropout mask is missing from the renaming table")
 def test_dropout_01() -> None:
     class DropoutTester(Base):
         """

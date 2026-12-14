@@ -71,7 +71,7 @@ def get_quantization_factors(_min, _max):  # type: ignore
     scale = ((_max - _min) / 255).astype("float32")
     zero = -_min / scale
     zero = np.round(zero.clip(0, 255)).astype("uint8")  # type: ignore
-    return np.asscalar(scale), np.asscalar(zero)  # type: ignore
+    return scale.item(), zero.item()
 
 
 def quantize_variable(x):  # type: ignore

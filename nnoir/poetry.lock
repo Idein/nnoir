@@ -672,4 +672,4 @@ test = ["big-O", "importlib-resources ; python_version < \"3.9\"", "jaraco.funct
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.9"
-content-hash = "c4e99dd1749f2d9a7d1c7bdf106a0e8b39ace1e1832f5c2cc580d8413af0b8d8"
+content-hash = "d8c9fc5a09829823f752e125996c719c8397951604f5f907b459d94e24ee07c6"

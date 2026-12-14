@@ -3,6 +3,7 @@ from typing import Any, Dict, List
 import numpy as np
 import onnx
 import pytest
+from nnoir_onnx.operators.utils import UnsupportedONNXOperation
 from numpy.typing import NDArray
 from onnx import TensorProto
 from onnx.helper import make_graph, make_model, make_node, make_opsetid, make_tensor_value_info
@@ -55,7 +56,7 @@ def test_slice_01() -> None:
     SliceTester({"v0": v0}, outputs).run()
 
 
-@pytest.mark.xfail()
+@pytest.mark.xfail(raises=UnsupportedONNXOperation, reason="Slice only supports unit steps")
 def test_slice_02() -> None:
     class SliceTester(Base):
         def __init__(self, inputs: Dict[str, NDArray[Any]], outputs: List[str]):
